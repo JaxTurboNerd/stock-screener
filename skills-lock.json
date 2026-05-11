@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "tailwind": {
+      "source": "pproenca/dot-skills",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/tailwind/SKILL.md",
+      "computedHash": "cbeebfbf77537127a4a309fe3439cc00027d6e6e56f0aeea74ed5537a971ac8b"
+    }
+  }
+}
