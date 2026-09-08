@@ -8,15 +8,15 @@ namespace :cache do
   ].freeze
 
   desc "Pre-warm debt analysis cache for #{WATCH_LIST.size} companies (skips already-cached tickers)"
-  task warm_debt_analysis: :environment do
+  task warm_analysis: :environment do
     total   = WATCH_LIST.size
     skipped = 0
     fetched = 0
     failed  = []
 
     WATCH_LIST.each_with_index do |ticker, i|
-      fmp_key = "debt_analysis/fmp/#{ticker}"
-      ppl_key = "debt_analysis/perplexity/#{ticker}"
+      fmp_key = "analysis/fmp/#{ticker}"
+      ppl_key = "analysis/perplexity/#{ticker}"
 
       if Rails.cache.exist?(fmp_key) && Rails.cache.exist?(ppl_key)
         puts "[#{i + 1}/#{total}] #{ticker} — already cached, skipping"
