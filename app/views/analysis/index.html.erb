@@ -6,12 +6,12 @@
       <%= flash[:alert] %>
     </div>
   <% end %>
-  <%= form_with url: debt_analysis_analyze_path, method: :post, local: true,
+  <%= form_with url: analysis_analyze_path, method: :post, local: true,
         data: { turbo: false, controller: "upload-form", action: "submit->upload-form#submit" },
         class: "w-full max-w-md" do |form| %>
 
     <div class="relative" data-controller="ticker-lookup"
-         data-ticker-lookup-url-value="<%= debt_analysis_ticker_search_path %>">
+         data-ticker-lookup-url-value="<%= analysis_ticker_search_path %>">
       <label for='ticker_input' class='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
         Stock Ticker
       </label>

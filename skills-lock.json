@@ -1,6 +1,13 @@
 {
   "version": 1,
   "skills": {
+    "css": {
+      "source": "Mindrally/skills",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "css/SKILL.md",
+      "computedHash": "80c477418be4bdd2d102ba5a71760125a9c1925292f5b3c208ee56ab9e6e3cc2"
+    },
     "tailwind": {
       "source": "pproenca/dot-skills",
       "sourceType": "github",
