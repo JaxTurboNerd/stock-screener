@@ -7,6 +7,10 @@
 # Ignore bundler config.
 /.bundle
 
+# Ignore machine-local mise config (pins this machine's Ruby).
+/mise.local.toml
+/.mise.local.toml
+
 # Ignore all environment files.
 /.env*
 # But do commit .env.example as a template
