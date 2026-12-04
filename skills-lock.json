@@ -1,18 +1,32 @@
 {
-  "version": 1,
   "skills": {
     "css": {
-      "source": "Mindrally/skills",
+      "computedHash": "a1ca00c3b403bbde953d040d624f0e5743340f054a0d71b77ae133d837bd5858",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "css/SKILL.md",
-      "computedHash": "80c477418be4bdd2d102ba5a71760125a9c1925292f5b3c208ee56ab9e6e3cc2"
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
+    "rails-patterns": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "52b54328f8e0bbc755f92967c75285e8b4fbc518c9bdda8439c5ec1e0a82f66b",
+      "skillPath": "skills/rails-patterns/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "rails-security": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "a24f70fc1244806a16b336922955679ce34f34dbc8daca543d983658147d25ac",
+      "skillPath": "skills/rails-security/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
     },
     "tailwind": {
-      "source": "pproenca/dot-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/.curated/tailwind/SKILL.md",
-      "computedHash": "cbeebfbf77537127a4a309fe3439cc00027d6e6e56f0aeea74ed5537a971ac8b"
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
