@@ -54,24 +54,7 @@ class PerplexityService
       - recommendations: provide 1-3 specific, actionable recommendations to reduce concentration risk. If no alerts exist, return [] (empty array).
     PROMPT
 
-    response = HTTParty.post(
-      API_URL,
-      headers: {
-        "Authorization" => "Bearer #{ENV['PPL_API_KEY']}",
-        "Content-Type"  => "application/json"
-      },
-      body: {
-        model: MODEL,
-        messages: [ { role: "user", content: prompt } ],
-        temperature: 0.1
-      }.to_json,
-      timeout: 30
-    )
-
-    raise "Perplexity API error (#{response.code}): #{response.message}" unless response.success?
-
-    content = response.parsed_response.dig("choices", 0, "message", "content").to_s
-    parse_json(content)
+    parse_json(post_chat(prompt, temperature: 0.1))
   end
 
   def analyze_debt_narrative(ticker, metrics)
@@ -107,27 +90,41 @@ class PerplexityService
       - sector: Use the standard GICS sector name the company belongs to.
     PROMPT
 
+    parse_json(post_chat(prompt, temperature: 0.2))
+  end
+
+  private
+
+  def post_chat(prompt, temperature:)
+    key = ENV["PPL_API_KEY"].to_s.strip
+    raise "Perplexity API key is missing. Add PPL_API_KEY to .env." if key.empty?
+
     response = HTTParty.post(
       API_URL,
       headers: {
-        "Authorization" => "Bearer #{ENV['PPL_API_KEY']}",
+        "Authorization" => "Bearer #{key}",
         "Content-Type"  => "application/json"
       },
       body: {
         model: MODEL,
         messages: [ { role: "user", content: prompt } ],
-        temperature: 0.2
+        temperature: temperature
       }.to_json,
-      timeout: 30
+      timeout: 60
     )
 
-    raise "Perplexity API error (#{response.code}): #{response.message}" unless response.success?
+    return response.parsed_response.dig("choices", 0, "message", "content").to_s if response.success?
 
-    content = response.parsed_response.dig("choices", 0, "message", "content").to_s
-    parse_json(content)
+    body  = response.parsed_response.is_a?(Hash) ? response.parsed_response : {}
+    error = body["error"] || {}
+
+    if error["type"] == "insufficient_quota"
+      raise "Perplexity account is out of credits. Add credits at https://console.perplexity.ai/project/billing."
+    end
+
+    reason = error["message"] || response.message
+    raise "Perplexity API error (#{response.code}): #{reason}"
   end
-
-  private
 
   def parse_json(content)
     cleaned = content.gsub(/\A```(?:json)?\s*/i, "").gsub(/\s*```\z/, "").strip
