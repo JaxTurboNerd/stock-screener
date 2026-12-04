@@ -34,25 +34,16 @@ class AnalysisController < ApplicationController
       return render :index
     end
 
-    @ticker   = ticker
-    metrics   = Rails.cache.fetch("debt_analysis/yahoo_finance/v3/#{ticker}", expires_in: 24.hours) do
-                  YahooFinanceService.new.fetch_debt_metrics(ticker)
-                end
-    narrative = Rails.cache.fetch("debt_analysis/perplexity/#{ticker}", expires_in: 7.days) do
-                  PerplexityService.new.analyze_debt_narrative(ticker, metrics)
-                end
+    @ticker  = ticker
+    metrics  = Rails.cache.fetch("debt_analysis/yahoo_finance/v3/#{ticker}", expires_in: 24.hours) do
+                 YahooFinanceService.new.fetch_debt_metrics(ticker)
+               end
 
     @analysis = {
-      "company_name"        => narrative["company_name"],
-      "ticker"              => ticker,
-      "profitable"          => metrics[:profitable],
-      "data_period"         => metrics[:data_period],
-      "debt_rating"           => narrative["debt_rating"],
-      "net_profit_margin_rating" => narrative["net_profit_margin_rating"],
-      "sector"                => narrative["sector"],
-      "profitability_summary" => narrative["profitability_summary"],
-      "analysis"            => narrative["analysis"],
-      "metrics"             => metrics[:metrics].transform_keys(&:to_s)
+      "ticker"      => ticker,
+      "profitable"  => metrics[:profitable],
+      "data_period" => metrics[:data_period],
+      "metrics"     => metrics[:metrics].transform_keys(&:to_s)
     }
 
     render :index

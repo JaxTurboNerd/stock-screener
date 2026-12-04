@@ -2,7 +2,7 @@ class AiToolsController < ApplicationController
   def index
   end
 
-  # Example method showing how to format screener params for Perplexity API
+  # Example method showing how to format screener params for an LLM API
   def format_screener_for_llm(screener_params)
     formatter = ScreenerFormatterService.new(screener_params)
     formatter.format_for_llm

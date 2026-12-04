@@ -15,10 +15,9 @@ namespace :cache do
     failed  = []
 
     WATCH_LIST.each_with_index do |ticker, i|
-      fmp_key = "analysis/fmp/#{ticker}"
-      ppl_key = "analysis/perplexity/#{ticker}"
+      cache_key = "debt_analysis/yahoo_finance/v3/#{ticker}"
 
-      if Rails.cache.exist?(fmp_key) && Rails.cache.exist?(ppl_key)
+      if Rails.cache.exist?(cache_key)
         puts "[#{i + 1}/#{total}] #{ticker} — already cached, skipping"
         skipped += 1
         next
@@ -27,11 +26,8 @@ namespace :cache do
       print "[#{i + 1}/#{total}] #{ticker} — fetching..."
 
       begin
-        metrics = Rails.cache.fetch(fmp_key, expires_in: 48.hours) do
-          FmpService.new.fetch_debt_metrics(ticker)
-        end
-        Rails.cache.fetch(ppl_key, expires_in: 7.days) do
-          PerplexityService.new.analyze_debt_narrative(ticker, metrics)
+        Rails.cache.fetch(cache_key, expires_in: 24.hours) do
+          YahooFinanceService.new.fetch_debt_metrics(ticker)
         end
         puts " done"
         fetched += 1
@@ -50,8 +46,7 @@ namespace :cache do
   desc "Clear all cached debt analysis data"
   task clear_debt_analysis: :environment do
     WATCH_LIST.each do |ticker|
-      Rails.cache.delete("debt_analysis/fmp/#{ticker}")
-      Rails.cache.delete("debt_analysis/perplexity/#{ticker}")
+      Rails.cache.delete("debt_analysis/yahoo_finance/v3/#{ticker}")
     end
     puts "Cleared debt analysis cache for #{WATCH_LIST.size} tickers"
   end
