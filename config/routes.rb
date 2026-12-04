@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   # Defined Routes:
   root to: "retirement_calculators#index" # Same as "/"
-  get "ai_tool", to: "ai_tools#index", as: :ai_tool
   get "retirement_calculators", to: "retirement_calculators#index", as: :retirement_calculators
   get  "analysis",               to: "analysis#index",         as: :analysis
   post "analysis/analyze",       to: "analysis#analyze",       as: :analysis_analyze
