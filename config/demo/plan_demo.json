@@ -1,0 +1,1039 @@
+{
+  "plan": {
+    "name": "Smith Household Demo",
+    "persona": "Couple, age 38, 1 child",
+    "currency": "USD",
+    "start_year": 2026,
+    "current_age": 38,
+    "end_age": 95,
+    "assumptions": {
+      "nominal_return": 0.065,
+      "inflation": 0.028,
+      "retirement_age": 65,
+      "end_age": 95,
+      "withdrawal_rule": "4% rule reference",
+      "annual_spending_retirement_today": 110000,
+      "social_security_start_age": 67
+    },
+    "accounts": [
+      {
+        "name": "401(k)",
+        "type": "tax_deferred",
+        "balance": 320000
+      },
+      {
+        "name": "Roth IRA",
+        "type": "tax_free",
+        "balance": 100000
+      },
+      {
+        "name": "Brokerage",
+        "type": "taxable",
+        "balance": 90000
+      },
+      {
+        "name": "Home Equity",
+        "type": "asset",
+        "balance": 160000
+      },
+      {
+        "name": "Mortgage / Debt",
+        "type": "liability",
+        "balance": -50000
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "year": 2036,
+      "age": 48,
+      "label": "Home Payoff"
+    },
+    {
+      "year": 2053,
+      "age": 65,
+      "label": "Retirement"
+    },
+    {
+      "year": 2055,
+      "age": 67,
+      "label": "Social Security Starts"
+    },
+    {
+      "year": 2083,
+      "age": 95,
+      "label": "Plan End"
+    }
+  ],
+  "summary": {
+    "success_rate": 0.88,
+    "success_label": "Good",
+    "net_worth_today": 620000,
+    "net_worth_at_retirement": 2400000,
+    "net_worth_end": 1100000,
+    "years_to_retirement": 12,
+    "retirement_age": 65,
+    "annual_spending_retirement": 110000,
+    "withdrawal_rate": 0.038,
+    "spending_coverage_ratio": 1.02,
+    "savings_rate": 0.2486,
+    "effective_tax_rate_today": 0.2216,
+    "median_depletion_age": 96,
+    "worst_10pct_depletion_age": 83,
+    "funds_last_to_age": 95
+  },
+  "insights": [
+    {
+      "severity": "warning",
+      "title": "Withdrawal rate near 4% guideline",
+      "message": "Initial withdrawal rate is 3.8%, slightly below the common 4% rule benchmark but with limited cushion.",
+      "year": 2053
+    },
+    {
+      "severity": "positive",
+      "title": "Strong savings rate",
+      "message": "Saving about 23% of gross income supports long-term plan health.",
+      "year": 2026
+    },
+    {
+      "severity": "info",
+      "title": "Social Security starts at age 67",
+      "message": "Benefit income begins at age 67 and improves spending coverage after retirement.",
+      "year": 2055
+    },
+    {
+      "severity": "warning",
+      "title": "Downside market risk",
+      "message": "In the worst 10% of outcomes, portfolio funds are depleted around age 83.",
+      "year": 2071
+    }
+  ],
+  "series": {
+    "net_worth": [
+      {
+        "year": 2026,
+        "age": 38,
+        "assets": 670000,
+        "liabilities": 50000,
+        "net": 620000,
+        "p10": 601000,
+        "p50": 620000,
+        "p90": 645000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2027,
+        "age": 39,
+        "assets": 736000,
+        "liabilities": 46000,
+        "net": 690000,
+        "p10": 661000,
+        "p50": 690000,
+        "p90": 729000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2028,
+        "age": 40,
+        "assets": 802000,
+        "liabilities": 42000,
+        "net": 760000,
+        "p10": 719000,
+        "p50": 760000,
+        "p90": 815000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2029,
+        "age": 41,
+        "assets": 868000,
+        "liabilities": 38000,
+        "net": 830000,
+        "p10": 775000,
+        "p50": 830000,
+        "p90": 904000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2030,
+        "age": 42,
+        "assets": 934000,
+        "liabilities": 34000,
+        "net": 900000,
+        "p10": 830000,
+        "p50": 900000,
+        "p90": 995000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2031,
+        "age": 43,
+        "assets": 995000,
+        "liabilities": 28000,
+        "net": 967000,
+        "p10": 880000,
+        "p50": 967000,
+        "p90": 1084000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2032,
+        "age": 44,
+        "assets": 1056000,
+        "liabilities": 23000,
+        "net": 1033000,
+        "p10": 928000,
+        "p50": 1033000,
+        "p90": 1175000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2033,
+        "age": 45,
+        "assets": 1117000,
+        "liabilities": 17000,
+        "net": 1100000,
+        "p10": 975000,
+        "p50": 1100000,
+        "p90": 1269000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2034,
+        "age": 46,
+        "assets": 1178000,
+        "liabilities": 11000,
+        "net": 1167000,
+        "p10": 1020000,
+        "p50": 1167000,
+        "p90": 1366000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2035,
+        "age": 47,
+        "assets": 1239000,
+        "liabilities": 6000,
+        "net": 1233000,
+        "p10": 1063000,
+        "p50": 1233000,
+        "p90": 1463000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2036,
+        "age": 48,
+        "assets": 1300000,
+        "liabilities": 0,
+        "net": 1300000,
+        "p10": 1105000,
+        "p50": 1300000,
+        "p90": 1563000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2037,
+        "age": 49,
+        "assets": 1361000,
+        "liabilities": 0,
+        "net": 1361000,
+        "p10": 1141000,
+        "p50": 1361000,
+        "p90": 1659000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2038,
+        "age": 50,
+        "assets": 1422000,
+        "liabilities": 0,
+        "net": 1422000,
+        "p10": 1175000,
+        "p50": 1422000,
+        "p90": 1756000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2039,
+        "age": 51,
+        "assets": 1483000,
+        "liabilities": 0,
+        "net": 1483000,
+        "p10": 1207000,
+        "p50": 1483000,
+        "p90": 1855000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2040,
+        "age": 52,
+        "assets": 1544000,
+        "liabilities": 0,
+        "net": 1544000,
+        "p10": 1238000,
+        "p50": 1544000,
+        "p90": 1957000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2041,
+        "age": 53,
+        "assets": 1606000,
+        "liabilities": 0,
+        "net": 1606000,
+        "p10": 1269000,
+        "p50": 1606000,
+        "p90": 2061000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2042,
+        "age": 54,
+        "assets": 1667000,
+        "liabilities": 0,
+        "net": 1667000,
+        "p10": 1297000,
+        "p50": 1667000,
+        "p90": 2167000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2043,
+        "age": 55,
+        "assets": 1728000,
+        "liabilities": 0,
+        "net": 1728000,
+        "p10": 1324000,
+        "p50": 1728000,
+        "p90": 2274000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2044,
+        "age": 56,
+        "assets": 1789000,
+        "liabilities": 0,
+        "net": 1789000,
+        "p10": 1349000,
+        "p50": 1789000,
+        "p90": 2383000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2045,
+        "age": 57,
+        "assets": 1850000,
+        "liabilities": 0,
+        "net": 1850000,
+        "p10": 1373000,
+        "p50": 1850000,
+        "p90": 2494000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2046,
+        "age": 58,
+        "assets": 1936000,
+        "liabilities": 0,
+        "net": 1936000,
+        "p10": 1413000,
+        "p50": 1936000,
+        "p90": 2642000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2047,
+        "age": 59,
+        "assets": 2021000,
+        "liabilities": 0,
+        "net": 2021000,
+        "p10": 1451000,
+        "p50": 2021000,
+        "p90": 2790000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2048,
+        "age": 60,
+        "assets": 2107000,
+        "liabilities": 0,
+        "net": 2107000,
+        "p10": 1488000,
+        "p50": 2107000,
+        "p90": 2943000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2049,
+        "age": 61,
+        "assets": 2193000,
+        "liabilities": 0,
+        "net": 2193000,
+        "p10": 1522000,
+        "p50": 2193000,
+        "p90": 3099000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2050,
+        "age": 62,
+        "assets": 2279000,
+        "liabilities": 0,
+        "net": 2279000,
+        "p10": 1554000,
+        "p50": 2279000,
+        "p90": 3257000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2051,
+        "age": 63,
+        "assets": 2364000,
+        "liabilities": 0,
+        "net": 2364000,
+        "p10": 1584000,
+        "p50": 2364000,
+        "p90": 3417000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2052,
+        "age": 64,
+        "assets": 2450000,
+        "liabilities": 0,
+        "net": 2450000,
+        "p10": 1612000,
+        "p50": 2450000,
+        "p90": 3581000,
+        "phase": "accumulation"
+      },
+      {
+        "year": 2053,
+        "age": 65,
+        "assets": 2400000,
+        "liabilities": 0,
+        "net": 2400000,
+        "p10": 2120000,
+        "p50": 2400000,
+        "p90": 2700000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2054,
+        "age": 66,
+        "assets": 2364000,
+        "liabilities": 0,
+        "net": 2364000,
+        "p10": 2210000,
+        "p50": 2364000,
+        "p90": 2577000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2055,
+        "age": 67,
+        "assets": 2329000,
+        "liabilities": 0,
+        "net": 2329000,
+        "p10": 2073000,
+        "p50": 2329000,
+        "p90": 2678000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2056,
+        "age": 68,
+        "assets": 2293000,
+        "liabilities": 0,
+        "net": 2293000,
+        "p10": 1938000,
+        "p50": 2293000,
+        "p90": 2775000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2057,
+        "age": 69,
+        "assets": 2257000,
+        "liabilities": 0,
+        "net": 2257000,
+        "p10": 1806000,
+        "p50": 2257000,
+        "p90": 2866000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2058,
+        "age": 70,
+        "assets": 2221000,
+        "liabilities": 0,
+        "net": 2221000,
+        "p10": 1677000,
+        "p50": 2221000,
+        "p90": 2954000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2059,
+        "age": 71,
+        "assets": 2186000,
+        "liabilities": 0,
+        "net": 2186000,
+        "p10": 1552000,
+        "p50": 2186000,
+        "p90": 3039000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2060,
+        "age": 72,
+        "assets": 2150000,
+        "liabilities": 0,
+        "net": 2150000,
+        "p10": 1430000,
+        "p50": 2150000,
+        "p90": 3118000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2061,
+        "age": 73,
+        "assets": 2105000,
+        "liabilities": 0,
+        "net": 2105000,
+        "p10": 1305000,
+        "p50": 2105000,
+        "p90": 3179000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2062,
+        "age": 74,
+        "assets": 2059000,
+        "liabilities": 0,
+        "net": 2059000,
+        "p10": 1184000,
+        "p50": 2059000,
+        "p90": 3233000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2063,
+        "age": 75,
+        "assets": 2014000,
+        "liabilities": 0,
+        "net": 2014000,
+        "p10": 1067000,
+        "p50": 2014000,
+        "p90": 3283000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2064,
+        "age": 76,
+        "assets": 1968000,
+        "liabilities": 0,
+        "net": 1968000,
+        "p10": 954000,
+        "p50": 1968000,
+        "p90": 3326000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2065,
+        "age": 77,
+        "assets": 1923000,
+        "liabilities": 0,
+        "net": 1923000,
+        "p10": 846000,
+        "p50": 1923000,
+        "p90": 3365000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2066,
+        "age": 78,
+        "assets": 1877000,
+        "liabilities": 0,
+        "net": 1877000,
+        "p10": 741000,
+        "p50": 1877000,
+        "p90": 3397000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2067,
+        "age": 79,
+        "assets": 1832000,
+        "liabilities": 0,
+        "net": 1832000,
+        "p10": 641000,
+        "p50": 1832000,
+        "p90": 3426000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2068,
+        "age": 80,
+        "assets": 1786000,
+        "liabilities": 0,
+        "net": 1786000,
+        "p10": 545000,
+        "p50": 1786000,
+        "p90": 3447000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2069,
+        "age": 81,
+        "assets": 1741000,
+        "liabilities": 0,
+        "net": 1741000,
+        "p10": 453000,
+        "p50": 1741000,
+        "p90": 3465000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2070,
+        "age": 82,
+        "assets": 1695000,
+        "liabilities": 0,
+        "net": 1695000,
+        "p10": 364000,
+        "p50": 1695000,
+        "p90": 3475000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2071,
+        "age": 83,
+        "assets": 1650000,
+        "liabilities": 0,
+        "net": 1650000,
+        "p10": -30000,
+        "p50": 1650000,
+        "p90": 3482000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2072,
+        "age": 84,
+        "assets": 1604000,
+        "liabilities": 0,
+        "net": 1604000,
+        "p10": -161000,
+        "p50": 1604000,
+        "p90": 3481000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2073,
+        "age": 85,
+        "assets": 1558000,
+        "liabilities": 0,
+        "net": 1558000,
+        "p10": -292000,
+        "p50": 1558000,
+        "p90": 3474000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2074,
+        "age": 86,
+        "assets": 1512000,
+        "liabilities": 0,
+        "net": 1512000,
+        "p10": -423000,
+        "p50": 1512000,
+        "p90": 3462000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2075,
+        "age": 87,
+        "assets": 1467000,
+        "liabilities": 0,
+        "net": 1467000,
+        "p10": -553000,
+        "p50": 1467000,
+        "p90": 3447000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2076,
+        "age": 88,
+        "assets": 1421000,
+        "liabilities": 0,
+        "net": 1421000,
+        "p10": -684000,
+        "p50": 1421000,
+        "p90": 3425000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2077,
+        "age": 89,
+        "assets": 1375000,
+        "liabilities": 0,
+        "net": 1375000,
+        "p10": -815000,
+        "p50": 1375000,
+        "p90": 3396000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2078,
+        "age": 90,
+        "assets": 1329000,
+        "liabilities": 0,
+        "net": 1329000,
+        "p10": -946000,
+        "p50": 1329000,
+        "p90": 3362000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2079,
+        "age": 91,
+        "assets": 1283000,
+        "liabilities": 0,
+        "net": 1283000,
+        "p10": -1077000,
+        "p50": 1283000,
+        "p90": 3323000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2080,
+        "age": 92,
+        "assets": 1238000,
+        "liabilities": 0,
+        "net": 1238000,
+        "p10": -1207000,
+        "p50": 1238000,
+        "p90": 3281000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2081,
+        "age": 93,
+        "assets": 1192000,
+        "liabilities": 0,
+        "net": 1192000,
+        "p10": -1338000,
+        "p50": 1192000,
+        "p90": 3230000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2082,
+        "age": 94,
+        "assets": 1146000,
+        "liabilities": 0,
+        "net": 1146000,
+        "p10": -1469000,
+        "p50": 1146000,
+        "p90": 3174000,
+        "phase": "retirement"
+      },
+      {
+        "year": 2083,
+        "age": 95,
+        "assets": 1100000,
+        "liabilities": 0,
+        "net": 1100000,
+        "p10": -1600000,
+        "p50": 1100000,
+        "p90": 3113000,
+        "phase": "retirement"
+      }
+    ],
+    "cash_flow": {
+      "2026": {
+        "inflows": [
+          {
+            "label": "Salary",
+            "value": 185000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 41000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 32000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 54000
+          },
+          {
+            "label": "Healthcare",
+            "value": 12000
+          },
+          {
+            "label": "401(k) Contributions",
+            "value": 28000
+          },
+          {
+            "label": "Roth IRA Contributions",
+            "value": 7000
+          },
+          {
+            "label": "Brokerage Savings",
+            "value": 11000
+          }
+        ],
+        "totals": {
+          "inflow": 185000,
+          "outflow": 185000,
+          "taxes": 41000,
+          "spending": 98000,
+          "savings": 46000,
+          "surplus": 0,
+          "savings_rate": 0.2486,
+          "effective_tax_rate": 0.2216
+        }
+      },
+      "2036": {
+        "inflows": [
+          {
+            "label": "Salary",
+            "value": 225000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 50000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 18000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 65000
+          },
+          {
+            "label": "Healthcare",
+            "value": 15000
+          },
+          {
+            "label": "401(k) Contributions",
+            "value": 32000
+          },
+          {
+            "label": "Roth IRA Contributions",
+            "value": 8000
+          },
+          {
+            "label": "Brokerage Savings",
+            "value": 17000
+          }
+        ],
+        "totals": {
+          "inflow": 225000,
+          "outflow": 205000,
+          "taxes": 50000,
+          "spending": 98000,
+          "savings": 57000,
+          "surplus": 20000,
+          "savings_rate": 0.2533,
+          "effective_tax_rate": 0.2222
+        }
+      },
+      "2053": {
+        "inflows": [
+          {
+            "label": "401(k) Withdrawals",
+            "value": 98000
+          },
+          {
+            "label": "Brokerage Withdrawals",
+            "value": 22000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 18000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 10000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 70000
+          },
+          {
+            "label": "Healthcare",
+            "value": 16000
+          },
+          {
+            "label": "Travel / Discretionary",
+            "value": 6000
+          }
+        ],
+        "totals": {
+          "inflow": 120000,
+          "outflow": 120000,
+          "taxes": 18000,
+          "spending": 102000,
+          "savings": 0,
+          "surplus": 0,
+          "savings_rate": 0.0,
+          "effective_tax_rate": 0.15
+        }
+      },
+      "2055": {
+        "inflows": [
+          {
+            "label": "Social Security",
+            "value": 52000
+          },
+          {
+            "label": "401(k) Withdrawals",
+            "value": 54000
+          },
+          {
+            "label": "Roth IRA Withdrawals",
+            "value": 12000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 14000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 10000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 72000
+          },
+          {
+            "label": "Healthcare / Medicare",
+            "value": 18000
+          },
+          {
+            "label": "Travel / Discretionary",
+            "value": 4000
+          }
+        ],
+        "totals": {
+          "inflow": 118000,
+          "outflow": 118000,
+          "taxes": 14000,
+          "spending": 104000,
+          "savings": 0,
+          "surplus": 0,
+          "savings_rate": 0.0,
+          "effective_tax_rate": 0.1186
+        }
+      },
+      "2071": {
+        "inflows": [
+          {
+            "label": "Social Security",
+            "value": 68000
+          },
+          {
+            "label": "401(k) Withdrawals",
+            "value": 42000
+          },
+          {
+            "label": "Roth IRA Withdrawals",
+            "value": 10000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 12000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 8000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 74000
+          },
+          {
+            "label": "Healthcare / Medicare",
+            "value": 22000
+          },
+          {
+            "label": "Travel / Discretionary",
+            "value": 4000
+          }
+        ],
+        "totals": {
+          "inflow": 120000,
+          "outflow": 120000,
+          "taxes": 12000,
+          "spending": 108000,
+          "savings": 0,
+          "surplus": 0,
+          "savings_rate": 0.0,
+          "effective_tax_rate": 0.1
+        }
+      },
+      "2083": {
+        "inflows": [
+          {
+            "label": "Social Security",
+            "value": 76000
+          },
+          {
+            "label": "401(k) Withdrawals",
+            "value": 26000
+          },
+          {
+            "label": "Roth IRA Withdrawals",
+            "value": 8000
+          }
+        ],
+        "outflows": [
+          {
+            "label": "Federal & State Taxes",
+            "value": 10000
+          },
+          {
+            "label": "Housing & Debt",
+            "value": 7000
+          },
+          {
+            "label": "Living Expenses",
+            "value": 70000
+          },
+          {
+            "label": "Healthcare / Medicare",
+            "value": 21000
+          },
+          {
+            "label": "Travel / Discretionary",
+            "value": 2000
+          }
+        ],
+        "totals": {
+          "inflow": 110000,
+          "outflow": 110000,
+          "taxes": 10000,
+          "spending": 100000,
+          "savings": 0,
+          "surplus": 0,
+          "savings_rate": 0.0,
+          "effective_tax_rate": 0.0909
+        }
+      }
+    }
+  }
+}
