@@ -1,0 +1,56 @@
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Selected Year</h2>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Click a point on the net worth chart to inspect a year.</p>
+    </div>
+    <div class="rounded-lg bg-slate-100 px-3 py-2 text-right dark:bg-slate-800">
+      <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Year</p>
+      <p class="text-lg font-semibold tabular-nums text-slate-900 dark:text-white" data-plan-dashboard-target="selectedYearLabel"><%= selected_year %></p>
+    </div>
+  </div>
+
+  <div class="mt-5 space-y-3 text-sm" data-plan-dashboard-target="yearInspector">
+    <% row = selected_net_worth %>
+    <% cf_year = @selected_cash_flow_year || selected_year %>
+    <% cf = (cash_flow_series[cf_year.to_s] || cash_flow_series[cf_year] || {}) %>
+    <% totals = cf["totals"] || {} %>
+    <% milestone = milestones.find { |m| m["year"] == selected_year } %>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Age</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= row["age"] %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Net worth</span>
+      <span class="font-semibold tabular-nums text-emerald-600 dark:text-emerald-400"><%= format_currency(row["net"]) %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Assets</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= format_currency(row["assets"]) %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Liabilities</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= format_currency(row["liabilities"]) %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Cash inflow</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= totals["inflow"] ? format_currency(totals["inflow"]) : "—" %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Spending</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= totals["spending"] ? format_currency(totals["spending"]) : "—" %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Taxes</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= totals["taxes"] ? format_currency(totals["taxes"]) : "—" %></span>
+    </div>
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+      <span class="text-slate-500 dark:text-slate-400">Savings / surplus</span>
+      <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= totals["savings"] ? format_currency(totals["savings"]) : (totals["surplus"] ? format_currency(totals["surplus"]) : "—") %></span>
+    </div>
+    <div class="pt-1">
+      <p class="text-slate-500 dark:text-slate-400">Event</p>
+      <p class="mt-1 font-medium text-slate-900 dark:text-slate-100" data-plan-dashboard-target="selectedEvent"><%= milestone ? "#{milestone["label"]} (age #{milestone["age"]})" : "No milestone" %></p>
+    </div>
+  </div>
+</div>

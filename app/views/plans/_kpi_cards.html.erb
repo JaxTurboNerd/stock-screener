@@ -1,0 +1,34 @@
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Chance of Success</p>
+    <div class="mt-2 flex items-baseline gap-2">
+      <p class="text-3xl font-semibold tabular-nums text-slate-900 dark:text-white"><%= format_percent(summary["success_rate"] || 0, precision: 0) %></p>
+      <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"><%= summary["success_label"] %></span>
+    </div>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Funds last through age <%= summary["funds_last_to_age"] || summary["median_depletion_age"] %> in median case</p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Net Worth at Retirement</p>
+    <p class="mt-2 text-3xl font-semibold tabular-nums text-slate-900 dark:text-white"><%= format_currency_compact(summary["net_worth_at_retirement"]) %></p>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Age <%= summary["retirement_age"] %> target</p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Net Worth at Age 95</p>
+    <p class="mt-2 text-3xl font-semibold tabular-nums text-slate-900 dark:text-white"><%= format_currency_compact(summary["net_worth_end"]) %></p>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">End-of-plan projection (P50)</p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Years to Retirement</p>
+    <p class="mt-2 text-3xl font-semibold tabular-nums text-slate-900 dark:text-white"><%= summary["years_to_retirement"] %></p>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Target retirement age <%= summary["retirement_age"] %></p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Annual Retirement Spending</p>
+    <p class="mt-2 text-3xl font-semibold tabular-nums text-slate-900 dark:text-white"><%= format_currency_compact(summary["annual_spending_retirement"]) %></p>
+    <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Coverage <%= format_percent(summary["spending_coverage_ratio"] || 0, precision: 0) %> · withdrawal <%= format_percent(summary["withdrawal_rate"] || 0) %></p>
+  </div>
+</div>

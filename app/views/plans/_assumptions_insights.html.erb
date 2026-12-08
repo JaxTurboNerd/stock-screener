@@ -1,0 +1,46 @@
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+  <div>
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Assumptions & Insights</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Read-only demo assumptions and plan signals.</p>
+  </div>
+
+  <div class="mt-4">
+    <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Assumptions</h3>
+    <dl class="mt-2 space-y-2 text-sm">
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Nominal return</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_percent(assumptions["nominal_return"] || 0) %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Inflation</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_percent(assumptions["inflation"] || 0) %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Retirement age</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["retirement_age"] %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Plan end age</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["end_age"] %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Withdrawal rule</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["withdrawal_rule"] %></dd></div>
+    </dl>
+  </div>
+
+  <div class="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
+    <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Account snapshot</h3>
+    <div class="mt-2 space-y-2 text-sm">
+      <% accounts.each do |account| %>
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-600 dark:text-slate-300"><%= account["name"] %></span>
+          <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= format_currency(account["balance"]) %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
+    <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Insights</h3>
+    <div class="mt-3 space-y-3">
+      <% insights.each do |insight| %>
+        <% tone = case insight["severity"]
+          when "warning" then "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200"
+          when "positive" then "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200"
+          else "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-200"
+        end %>
+        <div class="rounded-lg border px-3 py-2 <%= tone %>">
+          <p class="text-sm font-medium"><%= insight["title"] %></p>
+          <p class="mt-1 text-xs opacity-90"><%= insight["message"] %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

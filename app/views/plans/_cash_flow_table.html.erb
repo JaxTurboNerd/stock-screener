@@ -1,0 +1,50 @@
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Cash Flow Breakdown</h2>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Category totals for the selected year.</p>
+    </div>
+  </div>
+
+  <% inflows = selected_cash_flow["inflows"] || [] %>
+  <% outflows = selected_cash_flow["outflows"] || [] %>
+  <% totals = selected_cash_flow["totals"] || {} %>
+
+  <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2" data-plan-dashboard-target="cashFlowTable">
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Inflows</h3>
+      <div class="mt-2 space-y-2">
+        <% inflows.each do |item| %>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-700 dark:text-slate-300"><%= item["label"] %></span>
+            <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= format_currency(item["value"]) %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Outflows</h3>
+      <div class="mt-2 space-y-2">
+        <% outflows.each do |item| %>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-700 dark:text-slate-300"><%= item["label"] %></span>
+            <span class="font-medium tabular-nums text-slate-900 dark:text-slate-100"><%= format_currency(item["value"]) %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
+    <div class="rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
+      <p class="text-slate-500 dark:text-slate-400">Net surplus</p>
+      <p class="mt-1 font-semibold tabular-nums text-slate-900 dark:text-slate-100" data-plan-dashboard-target="cashFlowSurplus"><%= totals["surplus"] ? format_currency(totals["surplus"]) : "—" %></p>
+    </div>
+    <div class="rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
+      <p class="text-slate-500 dark:text-slate-400">Savings rate / Eff. tax</p>
+      <p class="mt-1 font-semibold tabular-nums text-slate-900 dark:text-slate-100" data-plan-dashboard-target="cashFlowRates">
+        <%= totals["savings_rate"] ? format_percent(totals["savings_rate"], precision: 1) : "—" %> / <%= totals["effective_tax_rate"] ? format_percent(totals["effective_tax_rate"], precision: 1) : "—" %>
+      </p>
+    </div>
+  </div>
+</div>

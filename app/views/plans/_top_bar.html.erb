@@ -1,0 +1,57 @@
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+  <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Plan Overview</h1>
+        <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Demo data</span>
+      </div>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <span class="font-medium text-slate-800 dark:text-slate-200"><%= plan.dig("plan", "name") %></span>
+        <span class="mx-2 text-slate-300 dark:text-slate-600">•</span>
+        <%= plan.dig("plan", "persona") %>
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:flex-wrap">
+      <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+        <span class="text-slate-500 dark:text-slate-400">Scenario</span>
+        <span class="ml-2 font-medium text-slate-900 dark:text-slate-100">Base</span>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+        <span class="text-slate-500 dark:text-slate-400">Projection</span>
+        <span class="ml-2 font-medium text-slate-900 dark:text-slate-100">To age <%= assumptions["end_age"] %></span>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800 min-w-[240px]">
+        <div class="flex items-center justify-between gap-3">
+          <label for="plan-year-selector" class="text-sm text-slate-500 dark:text-slate-400">Selected year</label>
+          <span class="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100" data-plan-dashboard-target="yearValue"><%= @selected_year %></span>
+        </div>
+        <input id="plan-year-selector"
+               type="range"
+               min="<%= @net_worth_series.first&.dig("year") %>"
+               max="<%= @net_worth_series.last&.dig("year") %>"
+               step="1"
+               value="<%= @selected_year %>"
+               class="mt-2 w-full accent-emerald-600"
+               data-plan-dashboard-target="yearSlider"
+               data-action="input->plan-dashboard#selectYear change->plan-dashboard#selectYear">
+        <div class="mt-1 flex justify-between text-[11px] text-slate-400 dark:text-slate-500">
+          <span><%= @net_worth_series.first&.dig("year") %></span>
+          <span><%= @net_worth_series.last&.dig("year") %></span>
+        </div>
+      </div>
+
+      <button type="button" class="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white shadow-sm transition hover:bg-emerald-700" data-action="click->plan-dashboard#resetYear">
+        Reset view
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
+    <span><span class="text-slate-500 dark:text-slate-500">Return:</span> <span class="font-medium text-slate-800 dark:text-slate-200"><%= format_percent(assumptions["nominal_return"] || 0) %> nominal</span></span>
+    <span><span class="text-slate-500 dark:text-slate-500">Inflation:</span> <span class="font-medium text-slate-800 dark:text-slate-200"><%= format_percent(assumptions["inflation"] || 0) %></span></span>
+    <span><span class="text-slate-500 dark:text-slate-500">Retirement:</span> <span class="font-medium text-slate-800 dark:text-slate-200">Age <%= assumptions["retirement_age"] %></span></span>
+    <span><span class="text-slate-500 dark:text-slate-500">Withdrawal rule:</span> <span class="font-medium text-slate-800 dark:text-slate-200"><%= assumptions["withdrawal_rule"] %></span></span>
+  </div>
+</div>
