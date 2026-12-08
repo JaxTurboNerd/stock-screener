@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { Chart, registerables } from "chart.js"
+import { Chart, registerables } from "plan_charts"
 
 Chart.register(...registerables)
 

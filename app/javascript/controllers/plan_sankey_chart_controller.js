@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { Chart, registerables } from "chart.js"
-import { SankeyController, Flow } from "chartjs-chart-sankey"
+import { Chart, registerables, SankeyController, Flow } from "plan_charts"
 
 Chart.register(...registerables, SankeyController, Flow)
 
