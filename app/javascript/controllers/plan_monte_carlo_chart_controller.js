@@ -11,6 +11,7 @@ export default class extends Controller {
       this.series = this.readJson(this.seriesIdValue)
       if (!Array.isArray(this.series)) this.series = []
       this.renderChart()
+      this.bindThemeRefresh()
     } catch (e) {
       console.error("plan-monte-carlo-chart failed to render", e)
       this.showFallback(e)
@@ -19,6 +20,7 @@ export default class extends Controller {
 
   disconnect() {
     if (this.chart) this.chart.destroy()
+    this.unbindThemeRefresh()
   }
 
   renderChart() {
@@ -76,6 +78,30 @@ export default class extends Controller {
 
   isDark() {
     return document.documentElement.classList.contains("dark") || window.matchMedia?.("(prefers-color-scheme: dark)").matches
+  }
+
+  bindThemeRefresh() {
+    this._themeRefresh = () => this.refreshTheme()
+    this._media = window.matchMedia?.("(prefers-color-scheme: dark)")
+    this._media?.addEventListener?.("change", this._themeRefresh)
+    this._themeObserver = new MutationObserver(this._themeRefresh)
+    this._themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+  }
+
+  unbindThemeRefresh() {
+    if (this._media && this._themeRefresh) this._media.removeEventListener?.("change", this._themeRefresh)
+    if (this._themeObserver) this._themeObserver.disconnect()
+  }
+
+  refreshTheme() {
+    if (!this.chart) return
+    const dark = this.isDark()
+    const tick = dark ? "#94a3b8" : "#64748b"
+    const grid = dark ? "rgba(148,163,184,0.18)" : "rgba(148,163,184,0.15)"
+    this.chart.options.scales.x.ticks.color = tick
+    this.chart.options.scales.y.ticks.color = tick
+    this.chart.options.scales.y.grid.color = grid
+    this.chart.update("none")
   }
 
   showFallback(e) {

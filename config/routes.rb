@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   get "plan", to: "plans#show", as: :plan
 
   # Legacy route kept for compatibility
-  get "retirement_calculators", to: "retirement_calculators#index", as: :retirement_calculators
+  get "retirement_calculators", to: redirect("/plan"), as: :retirement_calculators
 
   get  "analysis",               to: "analysis#index",         as: :analysis
   post "analysis/analyze",       to: "analysis#analyze",       as: :analysis_analyze
