@@ -33,7 +33,7 @@ export default class extends Controller {
   }
 
   selectYear(event) {
-    const year = Number(event?.detail?.year || event?.target?.value)
+    const year = Number(event?.detail?.year || event?.target?.value || event?.currentTarget?.dataset?.year)
     if (!year) return
     this.selectedYearValue = year
     this.render()

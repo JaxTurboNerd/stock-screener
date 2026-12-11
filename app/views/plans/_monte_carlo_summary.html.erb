@@ -10,11 +10,17 @@
     </div>
   </div>
 
-  <div class="mt-4 h-[280px]">
+  <div class="mt-4 h-[240px] sm:h-[280px]">
     <canvas
       data-controller="plan-monte-carlo-chart"
       data-plan-monte-carlo-chart-series-id-value="plan-net-worth-data"
-      class="h-full w-full"></canvas>
+      class="h-full w-full" role="img" aria-label="Monte Carlo outcome range chart showing P10, P50, and P90 net worth projections."></canvas>
+    <noscript><p class="mt-2 text-sm text-slate-500">Chart requires JavaScript. The percentile summary below shows key outcomes.</p></noscript>
+  </div>
+  <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+    <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>P50 median</span>
+    <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>P10 downside</span>
+    <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-300"></span>P10–P90 range</span>
   </div>
 
   <% p10_end = net_worth_series.last&.dig("p10") %>
