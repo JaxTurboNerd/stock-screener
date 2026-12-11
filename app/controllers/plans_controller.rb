@@ -1,6 +1,13 @@
 class PlansController < ApplicationController
   def show
-    @plan = Plan::DemoDataLoader.call
+    @scenario = %w[base conservative optimistic].include?(params[:scenario]) ? params[:scenario] : "base"
+    @overrides = {
+      "nominal_return" => params[:nominal_return],
+      "inflation" => params[:inflation],
+      "retirement_age" => params[:retirement_age],
+      "withdrawal_rate" => params[:withdrawal_rate]
+    }.compact_blank
+    @plan = Plan::DemoDataLoader.call(scenario: @scenario, overrides: @overrides)
     @summary = @plan.fetch("summary", {})
     @assumptions = @plan.dig("plan", "assumptions") || {}
     @accounts = @plan.dig("plan", "accounts") || []
@@ -8,6 +15,20 @@ class PlansController < ApplicationController
     @insights = @plan.fetch("insights", [])
     @net_worth_series = @plan.dig("series", "net_worth") || []
     @cash_flow_series = @plan.dig("series", "cash_flow") || {}
+    @scenarios = @plan.dig("plan", "scenarios") || []
+    @scenario_comparison = %w[base conservative optimistic].map do |id|
+      p = Plan::DemoDataLoader.call(scenario: id, overrides: @overrides)
+      s = p.fetch("summary", {})
+      {
+        "id" => id,
+        "label" => p.dig("plan", "scenario_label") || id.capitalize,
+        "success_rate" => s["success_rate"],
+        "net_worth_at_retirement" => s["net_worth_at_retirement"],
+        "net_worth_end" => s["net_worth_end"],
+        "withdrawal_rate" => s["withdrawal_rate"],
+        "worst_10pct_depletion_age" => s["worst_10pct_depletion_age"]
+      }
+    end
 
     @selected_year = selected_year
     @selected_cash_flow_year = nearest_cash_flow_year(@selected_year)

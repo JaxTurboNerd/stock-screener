@@ -1,17 +1,22 @@
 <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
   <div>
     <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Assumptions & Insights</h2>
-    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Read-only demo assumptions and plan signals.</p>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Scenario assumptions and plan signals (demo). Use the scenario selector to compare outcomes.</p>
   </div>
 
   <div class="mt-4">
-    <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Assumptions</h3>
+    <div class="flex items-center justify-between gap-3">
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Assumptions</h3>
+      <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"><%= plan.dig("plan","scenario_label") || "Base" %></span>
+    </div>
     <dl class="mt-2 space-y-2 text-sm">
       <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Nominal return</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_percent(assumptions["nominal_return"] || 0) %></dd></div>
       <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Inflation</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_percent(assumptions["inflation"] || 0) %></dd></div>
       <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Retirement age</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["retirement_age"] %></dd></div>
       <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Plan end age</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["end_age"] %></dd></div>
       <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Withdrawal rule</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= assumptions["withdrawal_rule"] %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Withdrawal rate</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_percent(@summary["withdrawal_rate"] || 0) %></dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500 dark:text-slate-400">Retirement spending (today)</dt><dd class="font-medium text-slate-900 dark:text-slate-100"><%= format_currency(assumptions["annual_spending_retirement_today"] || 0) %></dd></div>
     </dl>
   </div>
 
